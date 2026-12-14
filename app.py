@@ -694,49 +694,88 @@ st.markdown("""
 # 14. PDF UPLOAD SECTION
 # =========================================================
 
-left, right = st.columns(
-    [1.35, 1],
-    gap="large"
-)
-
-with left:
-
-    st.markdown("### 1. Upload your PDF")
-
-    uploaded_file = st.file_uploader(
-        "Choose a PDF document",
-        type=["pdf"],
-        help="Upload a searchable PDF document."
-    )
 
 with right:
 
     st.markdown("### How it works")
 
-    st.markdown("""
-<div class="glass-card">
+    st.html("""
+    <div style="
+        background: #FFFFFF;
+        border: 1px solid #E8E5FA;
+        border-radius: 18px;
+        padding: 24px;
+        box-shadow: 0 8px 25px rgba(40,35,90,0.06);
+        font-family: sans-serif;
+    ">
 
-    <div class="process-step">
-        <span class="step-number">01</span>
-        <b>PDF → Text → Chunks</b>
+        <div style="
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 0;
+            border-bottom: 1px solid #EEEEF5;
+            color: #26324B;
+        ">
+            <span style="
+                background: #EEE9FF;
+                color: #7657F6;
+                padding: 10px 13px;
+                border-radius: 10px;
+                font-weight: 800;
+            ">01</span>
+
+            <b>PDF → Text → Chunks</b>
+        </div>
+
+        <div style="
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 0;
+            border-bottom: 1px solid #EEEEF5;
+            color: #26324B;
+        ">
+            <span style="
+                background: #E4F8F8;
+                color: #159A9D;
+                padding: 10px 13px;
+                border-radius: 10px;
+                font-weight: 800;
+            ">02</span>
+
+            <b>Embeddings → FAISS → Retrieval</b>
+        </div>
+
+        <div style="
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 0;
+            color: #26324B;
+        ">
+            <span style="
+                background: #EEE9FF;
+                color: #7657F6;
+                padding: 10px 13px;
+                border-radius: 10px;
+                font-weight: 800;
+            ">03</span>
+
+            <b>Groq LLM → AI Answer</b>
+        </div>
+
+        <p style="
+            color: #667085;
+            font-size: 13px;
+            margin-top: 15px;
+        ">
+            Your document is processed during your application session.
+        </p>
+
     </div>
+    """)
 
-    <div class="process-step">
-        <span class="step-number">02</span>
-        <b>Embeddings → FAISS → Retrieval</b>
-    </div>
-
-    <div class="process-step">
-        <span class="step-number">03</span>
-        <b>Groq LLM → AI Answer</b>
-    </div>
-
-    <p class="hint">
-        Your document is processed during your application session.
-    </p>
-
-</div>
-""", unsafe_allow_html=True)
 
 
 # =========================================================
@@ -998,22 +1037,54 @@ if st.session_state.index is not None:
 # 19. EMPTY STATE
 # =========================================================
 
+
+# =========================================================
+# 19. EMPTY STATE
+# =========================================================
+
 if st.session_state.index is None:
 
-    st.markdown("""
-<div class="glass-card empty-state">
+    st.html("""
+    <div style="
+        background: #FFFFFF;
+        border: 1px solid #E8E5FA;
+        border-radius: 20px;
+        padding: 35px 25px;
+        text-align: center;
+        box-shadow: 0 8px 25px rgba(40,35,90,0.06);
+        font-family: sans-serif;
+        margin-top: 10px;
+    ">
 
-    <div style="font-size:40px;">📄</div>
+        <div style="
+            font-size: 48px;
+            margin-bottom: 12px;
+        ">
+            📄
+        </div>
 
-    <h3>Your workspace is ready!</h3>
+        <h3 style="
+            color: #172033;
+            font-size: 23px;
+            margin-bottom: 10px;
+        ">
+            Your workspace is ready!
+        </h3>
 
-    <p>
-        Upload a PDF document to create your searchable
-        knowledge base and start asking questions.
-    </p>
+        <p style="
+            color: #667085;
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 550px;
+            margin: auto;
+        ">
+            Upload a PDF document to create your searchable
+            knowledge base and start asking questions.
+        </p>
 
-</div>
-""", unsafe_allow_html=True)
+    </div>
+    """)
+
 
 
 # =========================================================
